@@ -1,0 +1,37 @@
+name: vnc-lab4
+
+services:
+  a:
+    image: nginx:alpine
+    container_name: vnc-a
+    ports:
+      - "127.0.0.1:18084:80"
+    volumes:
+      - type: bind
+        source: ./site-a
+        target: /usr/share/nginx/html
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - vnc-net
+
+  b:
+    image: nginx:alpine
+    container_name: vnc-b
+    ports:
+      - "127.0.0.1:18085:80"
+    volumes:
+      - type: bind
+        source: ./site-b
+        target: /usr/share/nginx/html
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - vnc-net
+
+networks:
+  vnc-net:
+    name: vnc-net
+    external: true
